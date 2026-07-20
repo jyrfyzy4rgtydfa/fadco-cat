@@ -1,0 +1,34 @@
+name: Auto Update Fadco Catalog
+
+on:
+  push:
+    paths:
+      - 'products.xlsx'  # Triggers whenever products.xlsx is updated
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install Dependencies
+        run: |
+          pip install pandas openpyxl
+
+      - name: Run Catalog Generator
+        run: python generate_proforma_engine.py
+
+      - name: Commit and Push Updated Catalogue HTML
+        run: |
+          git config --global user.name "Fadco AutoBot"
+          git config --global user.email "bot@fadcocompany.com"
+          git add catalogue.html
+          git diff-index --quiet HEAD || git commit -m "Auto-updated catalog from products.xlsx"
+          git push
