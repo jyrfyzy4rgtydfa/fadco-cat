@@ -25,10 +25,13 @@ jobs:
       - name: Run Catalog Generator
         run: python generate_proforma_engine.py
 
-    - name: Commit and Push Updated Catalogue HTML
-     run: |
-       git config --global user.name "Fadco AutoBot"
-       git config --global user.email "bot@fadcocompany.com"
-       git add index.html
-       git diff-index --quiet HEAD || git commit -m "Auto-updated catalog from products.xlsx"
-       git push
+      - name: Run Catalog Generator
+        run: python generate_proforma_engine.py
+
+      - name: Commit and Push Updated Catalogue HTML
+        run: |
+          git config --global user.name "Fadco AutoBot"
+          git config --global user.email "bot@fadcocompany.com"
+          git add index.html
+          git diff-index --quiet HEAD || git commit -m "Auto-updated catalog from products.xlsx"
+          git push
