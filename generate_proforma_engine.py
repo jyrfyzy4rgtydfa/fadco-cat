@@ -451,6 +451,6 @@ final_html = f"""<!DOCTYPE html>
 </html>
 """
 
-with open('catalogue.html', 'w', encoding='utf-8') as f:
+with open('index.html', 'w', encoding='utf-8') as f:
     f.write(final_html)
 print("🎉 Catalogue Fadco Company mis à jour (sans barre de recherche) !")
